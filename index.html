@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pushpa Koirala — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--accent:#00e5a0;--accent2:#7c3aed;--accent3:#f59e0b;--text:#e8e8f0;--muted:#6b6b8a;--border:rgba(255,255,255,0.08);--danger:#e24b4a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;opacity:0.5;}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:0.5;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Space Mono',monospace;font-size:1rem;color:var(--accent);letter-spacing:0.1em;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.admin-btn{font-family:'Space Mono',monospace;font-size:0.7rem;padding:0.5rem 1rem;border:1px solid var(--border);color:var(--muted);background:none;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;}
+.admin-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* SECTIONS */
+.portfolio-view{position:relative;z-index:1;}
+section{max-width:1200px;margin:0 auto;padding:8rem 3rem 5rem;}
+#hero{display:flex;align-items:center;min-height:100vh;padding:0 6rem;max-width:none;}
+
+/* HERO */
+.hero-tag{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+.hero-tag::before{content:'';display:block;width:40px;height:1px;background:var(--accent);}
+h1{font-size:clamp(3.5rem,8vw,7rem);font-weight:800;line-height:0.95;letter-spacing:-0.03em;margin-bottom:0.5rem;}
+.hero-name{color:var(--text);}
+.hero-role{color:transparent;-webkit-text-stroke:1px var(--accent);display:block;}
+.hero-desc{margin-top:2rem;font-size:1.05rem;color:var(--muted);max-width:500px;line-height:1.7;}
+.hero-ctas{margin-top:3rem;display:flex;gap:1.5rem;flex-wrap:wrap;}
+.btn-primary{padding:0.85rem 2rem;background:var(--accent);color:#0a0a0f;font-family:'Space Mono',monospace;font-size:0.8rem;font-weight:700;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);border:none;cursor:pointer;display:inline-block;}
+.btn-primary:hover{background:#fff;transform:translateY(-2px);}
+.btn-outline{padding:0.85rem 2rem;border:1px solid var(--border);color:var(--text);font-family:'Space Mono',monospace;font-size:0.8rem;letter-spacing:0.1em;text-decoration:none;text-transform:uppercase;transition:all 0.2s;background:none;cursor:pointer;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{margin-top:4rem;display:flex;gap:3rem;flex-wrap:wrap;}
+.stat-num{font-size:2.5rem;font-weight:800;color:var(--accent);font-family:'Space Mono',monospace;line-height:1;}
+.stat-label{font-size:0.8rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.3rem;}
+.scroll-hint{position:absolute;bottom:3rem;left:6rem;display:flex;align-items:center;gap:1rem;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;}
+.scroll-line{width:60px;height:1px;background:var(--muted);position:relative;overflow:hidden;}
+.scroll-line::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:var(--accent);animation:scrollAnim 2s infinite;}
+@keyframes scrollAnim{0%{left:-100%}100%{left:100%}}
+
+/* SECTION HEADERS */
+.section-header{margin-bottom:4rem;}
+.section-tag{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:1rem;}
+h2{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-0.03em;line-height:1;}
+h2 span{color:transparent;-webkit-text-stroke:1px var(--muted);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start;}
+.about-photo-frame{width:100%;aspect-ratio:3/4;background:var(--surface2);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.about-photo-frame img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;}
+.about-photo-frame::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,229,160,0.05) 0%,transparent 60%);z-index:1;}
+.photo-initials{font-size:6rem;font-weight:800;color:var(--accent);opacity:0.2;font-family:'Space Mono',monospace;}
+.about-badge{position:absolute;bottom:-1rem;right:-1rem;background:var(--accent);color:#0a0a0f;padding:1rem 1.5rem;font-family:'Space Mono',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.about-corner{position:absolute;top:-1rem;left:-1rem;width:60px;height:60px;border-top:2px solid var(--accent);border-left:2px solid var(--accent);}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:0.95rem;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.info-item{border:1px solid var(--border);padding:1rem;background:var(--surface);}
+.info-label{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.3rem;}
+.info-val{font-size:0.9rem;color:var(--text);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.skill-card{background:var(--surface);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.3s;transform-style:preserve-3d;}
+.skill-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.skill-card:hover{border-color:rgba(0,229,160,0.3);transform:translateY(-4px);}
+.skill-card:hover::before{transform:scaleX(1);}
+.skill-icon{width:48px;height:48px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.5rem;border:1px solid var(--border);}
+.skill-title{font-size:1rem;font-weight:700;margin-bottom:1rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.tag{font-family:'Space Mono',monospace;font-size:0.65rem;padding:0.3rem 0.6rem;background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+.tag.accent{background:rgba(0,229,160,0.1);color:var(--accent);border-color:rgba(0,229,160,0.3);}
+
+/* EXPERIENCE */
+.exp-timeline{position:relative;padding-left:2rem;}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border);}
+.exp-item{position:relative;margin-bottom:2rem;padding:2rem;background:var(--surface);border:1px solid var(--border);margin-left:2rem;transition:border-color 0.3s;}
+.exp-item:hover{border-color:rgba(0,229,160,0.3);}
+.exp-item::before{content:'';position:absolute;left:-3rem;top:2rem;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--accent);}
+.exp-period{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.5rem;}
+.exp-role{font-size:1.1rem;font-weight:700;margin-bottom:0.3rem;}
+.exp-company{font-size:0.85rem;color:var(--muted);margin-bottom:1rem;}
+.exp-bullets{list-style:none;}
+.exp-bullets li{font-size:0.85rem;color:var(--muted);padding:0.3rem 0 0.3rem 1rem;position:relative;line-height:1.5;}
+.exp-bullets li::before{content:'›';position:absolute;left:0;color:var(--accent);}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.edu-card{background:var(--surface);border:1px solid var(--border);padding:2rem;transition:border-color 0.3s;}
+.edu-card:hover{border-color:rgba(124,58,237,0.4);}
+.edu-year{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent2);letter-spacing:0.1em;margin-bottom:0.8rem;}
+.edu-degree{font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.edu-school{font-size:0.85rem;color:var(--muted);margin-bottom:1rem;}
+.edu-credits{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent);background:rgba(0,229,160,0.1);padding:0.4rem 0.8rem;display:inline-block;border:1px solid rgba(0,229,160,0.2);}
+
+/* COURSES */
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;}
+.course-item{background:var(--surface);border:1px solid var(--border);padding:0.8rem 1rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.2s;font-size:0.82rem;}
+.course-item:hover{border-color:rgba(0,229,160,0.3);}
+.course-grade{font-family:'Space Mono',monospace;font-size:0.75rem;font-weight:700;padding:0.2rem 0.5rem;min-width:28px;text-align:center;}
+.grade-5{color:#00e5a0;background:rgba(0,229,160,0.1);}
+.grade-3,.grade-4{color:#f59e0b;background:rgba(245,158,11,0.1);}
+.grade-2{color:#f59e0b;background:rgba(245,158,11,0.08);}
+.grade-1{color:#6b6b8a;background:rgba(107,107,138,0.1);}
+.grade-p{color:#7c3aed;background:rgba(124,58,237,0.1);}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;}
+.cert-card{background:var(--surface);border:1px solid var(--border);padding:1.5rem;position:relative;overflow:hidden;transition:all 0.3s;}
+.cert-card:hover{border-color:rgba(245,158,11,0.4);transform:translateY(-3px);}
+.cert-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent3);}
+.cert-icon{font-size:1.5rem;margin-bottom:0.8rem;}
+.cert-name{font-size:0.9rem;font-weight:700;line-height:1.3;}
+.cert-issuer{font-size:0.75rem;color:var(--muted);margin-top:0.3rem;}
+.cert-featured-wrap{background:var(--surface);border:1px solid rgba(0,229,160,0.3);padding:2rem;position:relative;overflow:hidden;margin-bottom:1rem;display:flex;align-items:center;gap:2rem;}
+.cert-featured-label{position:absolute;top:1rem;right:1rem;font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--accent);letter-spacing:0.2em;padding:0.3rem 0.6rem;border:1px solid rgba(0,229,160,0.3);}
+.cert-featured-title{font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.cert-featured-sub{font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;}
+.cert-featured-date{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent3);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:var(--surface);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:all 0.2s;margin-bottom:1rem;}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);}
+.contact-link-label{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);margin-left:auto;text-transform:uppercase;letter-spacing:0.1em;}
+.contact-form-wrap{display:flex;flex-direction:column;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;}
+.form-group label{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;}
+.form-group input,.form-group textarea{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.9rem 1rem;font-family:'Syne',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;resize:vertical;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);}
+.form-group textarea{min-height:120px;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;padding:2.5rem 6rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.footer-text{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);}
+.footer-text span{color:var(--accent);}
+
+/* FADE ANIM */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ===================== ADMIN PANEL ===================== */
+#admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;overflow-y:auto;backdrop-filter:blur(8px);}
+#admin-overlay.show{display:flex;}
+.admin-container{width:100%;max-width:980px;margin:auto;padding:2rem;}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.admin-title{font-family:'Space Mono',monospace;font-size:1.1rem;color:var(--accent);letter-spacing:0.15em;}
+.admin-close{background:none;border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.75rem;padding:0.5rem 1rem;cursor:pointer;letter-spacing:0.1em;transition:all 0.2s;}
+.admin-close:hover{border-color:var(--danger);color:var(--danger);}
+
+/* ADMIN TABS */
+.admin-tabs{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+.admin-tab{font-family:'Space Mono',monospace;font-size:0.7rem;padding:0.6rem 1.2rem;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;}
+.admin-tab.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,160,0.08);}
+.admin-tab:hover{border-color:var(--accent);color:var(--accent);}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+
+/* ADMIN FORM CONTROLS */
+.admin-section-title{font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--text);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border);}
+.admin-field{margin-bottom:1.2rem;}
+.admin-label{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.4rem;display:block;}
+.admin-input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.75rem 1rem;font-family:'Syne',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+.admin-input:focus{border-color:var(--accent);}
+.admin-textarea{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.75rem 1rem;font-family:'Syne',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;resize:vertical;min-height:90px;}
+.admin-textarea:focus{border-color:var(--accent);}
+.admin-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.admin-row{display:flex;gap:1rem;align-items:flex-end;}
+.admin-row .admin-field{flex:1;margin-bottom:0;}
+
+/* ADMIN LIST ITEMS */
+.admin-list{display:flex;flex-direction:column;gap:0.8rem;margin-bottom:1.5rem;}
+.admin-list-item{background:var(--surface);border:1px solid var(--border);padding:1.2rem;position:relative;}
+.admin-list-item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;}
+.admin-list-item-title{font-size:0.9rem;font-weight:700;color:var(--text);}
+.admin-list-actions{display:flex;gap:0.5rem;}
+.btn-delete{background:none;border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.65rem;padding:0.3rem 0.7rem;cursor:pointer;transition:all 0.2s;}
+.btn-delete:hover{border-color:var(--danger);color:var(--danger);}
+.btn-edit-inline{background:none;border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.65rem;padding:0.3rem 0.7rem;cursor:pointer;transition:all 0.2s;}
+.btn-edit-inline:hover{border-color:var(--accent);color:var(--accent);}
+.btn-add{background:none;border:1px solid rgba(0,229,160,0.3);color:var(--accent);font-family:'Space Mono',monospace;font-size:0.7rem;padding:0.6rem 1.2rem;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem;}
+.btn-add:hover{background:rgba(0,229,160,0.1);}
+.btn-save-all{background:var(--accent);color:#0a0a0f;font-family:'Space Mono',monospace;font-size:0.75rem;font-weight:700;padding:0.8rem 2rem;border:none;cursor:pointer;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.btn-save-all:hover{background:#fff;}
+.save-bar{position:sticky;bottom:0;background:rgba(10,10,15,0.95);border-top:1px solid var(--border);padding:1rem 0;margin-top:2rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(10px);}
+.save-hint{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);}
+.save-success{color:var(--accent);}
+
+/* LOGIN MODAL */
+#login-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+#login-modal.show{display:flex;}
+.login-box{background:var(--surface);border:1px solid var(--border);padding:3rem;width:100%;max-width:400px;}
+.login-title{font-family:'Space Mono',monospace;font-size:0.9rem;color:var(--accent);letter-spacing:0.15em;margin-bottom:2rem;text-transform:uppercase;}
+.login-error{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--danger);margin-top:0.8rem;display:none;}
+
+/* SKILLS EDITOR */
+.skill-edit-item{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;}
+.skill-tags-input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.75rem 1rem;font-family:'Space Mono',monospace;font-size:0.75rem;outline:none;}
+.skill-tags-input:focus{border-color:var(--accent);}
+.admin-hint{font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);margin-top:0.3rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--surface);border:1px solid var(--accent);color:var(--accent);font-family:'Space Mono',monospace;font-size:0.75rem;padding:1rem 1.5rem;z-index:5000;letter-spacing:0.05em;transform:translateY(100px);transition:transform 0.3s;}
+.toast.show{transform:translateY(0);}
+
+/* IMAGE UPLOAD */
+.img-upload-area{border:1px dashed var(--border);padding:2rem;text-align:center;cursor:pointer;transition:border-color 0.2s;position:relative;}
+.img-upload-area:hover{border-color:var(--accent);}
+.img-upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.img-upload-label{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;}
+.img-preview{width:100%;max-height:200px;object-fit:cover;display:block;margin-top:1rem;}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:6rem 1.5rem 3rem;}
+  #hero{padding:6rem 1.5rem 3rem;}
+  h1{font-size:3rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem;}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem;}
+  .scroll-hint{display:none;}
+  .admin-grid-2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div class="toast" id="toast"></div>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal">
+  <div class="login-box">
+    <div class="login-title">// Admin Access</div>
+    <div class="admin-field">
+      <label class="admin-label">Password</label>
+      <input type="password" class="admin-input" id="login-pw" placeholder="Enter admin password" autocomplete="off">
+    </div>
+    <div class="login-error" id="login-error">Incorrect password. Try again.</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;">
+      <button class="btn-save-all" onclick="doLogin()">Access Panel →</button>
+      <button class="admin-close" onclick="closeLogin()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-overlay">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div class="admin-title">// Portfolio Admin Panel</div>
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <button class="btn-save-all" onclick="saveAll()">Save All Changes</button>
+        <button class="admin-close" onclick="closeAdmin()">✕ Close</button>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('hero')">Hero</button>
+      <button class="admin-tab" onclick="switchTab('about')">About</button>
+      <button class="admin-tab" onclick="switchTab('skills')">Skills</button>
+      <button class="admin-tab" onclick="switchTab('experience')">Experience</button>
+      <button class="admin-tab" onclick="switchTab('education')">Education</button>
+      <button class="admin-tab" onclick="switchTab('courses')">Courses</button>
+      <button class="admin-tab" onclick="switchTab('certs')">Certificates</button>
+      <button class="admin-tab" onclick="switchTab('contact')">Contact</button>
+      <button class="admin-tab" onclick="switchTab('settings')">Settings</button>
+    </div>
+
+    <!-- HERO TAB -->
+    <div class="admin-panel active" id="tab-hero">
+      <div class="admin-section-title">Hero Section</div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">First Name</label><input class="admin-input" id="a-first-name" placeholder="Pushpa"></div>
+        <div class="admin-field"><label class="admin-label">Last Name</label><input class="admin-input" id="a-last-name" placeholder="Koirala"></div>
+      </div>
+      <div class="admin-field"><label class="admin-label">Status Tag (shown above name)</label><input class="admin-input" id="a-status-tag" placeholder="Available for opportunities"></div>
+      <div class="admin-field"><label class="admin-label">Short Description</label><textarea class="admin-textarea" id="a-hero-desc"></textarea></div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Stat 1 — Number</label><input class="admin-input" id="a-stat1-num" placeholder="118"></div>
+        <div class="admin-field"><label class="admin-label">Stat 1 — Label</label><input class="admin-input" id="a-stat1-label" placeholder="Credits completed"></div>
+        <div class="admin-field"><label class="admin-label">Stat 2 — Number</label><input class="admin-input" id="a-stat2-num" placeholder="3+"></div>
+        <div class="admin-field"><label class="admin-label">Stat 2 — Label</label><input class="admin-input" id="a-stat2-label" placeholder="Years experience"></div>
+        <div class="admin-field"><label class="admin-label">Stat 3 — Number</label><input class="admin-input" id="a-stat3-num" placeholder="10+"></div>
+        <div class="admin-field"><label class="admin-label">Stat 3 — Label</label><input class="admin-input" id="a-stat3-label" placeholder="Certifications"></div>
+        <div class="admin-field"><label class="admin-label">Stat 4 — Number</label><input class="admin-input" id="a-stat4-num" placeholder="5"></div>
+        <div class="admin-field"><label class="admin-label">Stat 4 — Label</label><input class="admin-input" id="a-stat4-label" placeholder="Physics grade (max)"></div>
+      </div>
+    </div>
+
+    <!-- ABOUT TAB -->
+    <div class="admin-panel" id="tab-about">
+      <div class="admin-section-title">About Section</div>
+      <div class="admin-field">
+        <label class="admin-label">Profile Photo</label>
+        <div class="img-upload-area" id="photo-upload-area">
+          <input type="file" accept="image/*" id="photo-file-input" onchange="handlePhotoUpload(event)">
+          <div class="img-upload-label">Click to upload photo (JPG, PNG, WebP)</div>
+          <img id="photo-preview" class="img-preview" style="display:none;">
+        </div>
+      </div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Location Badge</label><input class="admin-input" id="a-location-badge" placeholder="Helsinki, Finland"></div>
+        <div class="admin-field"><label class="admin-label">Subtitle (e.g. Engineer. Builder.)</label><input class="admin-input" id="a-about-subtitle"></div>
+      </div>
+      <div class="admin-field"><label class="admin-label">Paragraph 1</label><textarea class="admin-textarea" id="a-about-p1"></textarea></div>
+      <div class="admin-field"><label class="admin-label">Paragraph 2</label><textarea class="admin-textarea" id="a-about-p2"></textarea></div>
+      <div class="admin-section-title" style="margin-top:2rem;">Info Grid</div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Info 1 Label</label><input class="admin-input" id="a-info1-label" placeholder="Location"></div>
+        <div class="admin-field"><label class="admin-label">Info 1 Value</label><input class="admin-input" id="a-info1-val" placeholder="Helsinki, Finland"></div>
+        <div class="admin-field"><label class="admin-label">Info 2 Label</label><input class="admin-input" id="a-info2-label" placeholder="Program"></div>
+        <div class="admin-field"><label class="admin-label">Info 2 Value</label><input class="admin-input" id="a-info2-val" placeholder="Automation & Robotics"></div>
+        <div class="admin-field"><label class="admin-label">Info 3 Label</label><input class="admin-input" id="a-info3-label" placeholder="Email"></div>
+        <div class="admin-field"><label class="admin-label">Info 3 Value</label><input class="admin-input" id="a-info3-val" placeholder="email@example.com"></div>
+        <div class="admin-field"><label class="admin-label">Info 4 Label</label><input class="admin-input" id="a-info4-label" placeholder="Phone"></div>
+        <div class="admin-field"><label class="admin-label">Info 4 Value</label><input class="admin-input" id="a-info4-val" placeholder="+358 ..."></div>
+      </div>
+    </div>
+
+    <!-- SKILLS TAB -->
+    <div class="admin-panel" id="tab-skills">
+      <div class="admin-section-title">Skills Cards</div>
+      <div id="skills-admin-list"></div>
+      <button class="btn-add" onclick="addSkill()">+ Add Skill Card</button>
+    </div>
+
+    <!-- EXPERIENCE TAB -->
+    <div class="admin-panel" id="tab-experience">
+      <div class="admin-section-title">Work Experience</div>
+      <div id="exp-admin-list"></div>
+      <button class="btn-add" onclick="addExp()">+ Add Experience</button>
+    </div>
+
+    <!-- EDUCATION TAB -->
+    <div class="admin-panel" id="tab-education">
+      <div class="admin-section-title">Education</div>
+      <div id="edu-admin-list"></div>
+      <button class="btn-add" onclick="addEdu()">+ Add Education</button>
+    </div>
+
+    <!-- COURSES TAB -->
+    <div class="admin-panel" id="tab-courses">
+      <div class="admin-section-title">Course Highlights</div>
+      <p style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:1.5rem;">Grade options: 5, 4, 3, 2, 1, P (pass)</p>
+      <div id="courses-admin-list"></div>
+      <button class="btn-add" onclick="addCourse()">+ Add Course</button>
+    </div>
+
+    <!-- CERTS TAB -->
+    <div class="admin-panel" id="tab-certs">
+      <div class="admin-section-title">Certificates</div>
+      <div id="certs-admin-list"></div>
+      <button class="btn-add" onclick="addCert()">+ Add Certificate</button>
+    </div>
+
+    <!-- CONTACT TAB -->
+    <div class="admin-panel" id="tab-contact">
+      <div class="admin-section-title">Contact Information</div>
+      <div class="admin-field"><label class="admin-label">Section Heading</label><input class="admin-input" id="a-contact-heading" placeholder="Open to opportunities"></div>
+      <div class="admin-field"><label class="admin-label">Description</label><textarea class="admin-textarea" id="a-contact-desc"></textarea></div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Email</label><input class="admin-input" id="a-email" placeholder="you@email.com"></div>
+        <div class="admin-field"><label class="admin-label">Phone</label><input class="admin-input" id="a-phone" placeholder="+358 ..."></div>
+        <div class="admin-field"><label class="admin-label">LinkedIn URL</label><input class="admin-input" id="a-linkedin" placeholder="https://linkedin.com/in/..."></div>
+        <div class="admin-field"><label class="admin-label">GitHub URL</label><input class="admin-input" id="a-github" placeholder="https://github.com/..."></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="admin-panel" id="tab-settings">
+      <div class="admin-section-title">Site Settings</div>
+      <div class="admin-field"><label class="admin-label">Site Title (browser tab)</label><input class="admin-input" id="a-site-title" placeholder="Pushpa Koirala — Portfolio"></div>
+      <div class="admin-field"><label class="admin-label">Footer Left Text</label><input class="admin-input" id="a-footer-left" placeholder="© 2026 Pushpa Koirala — Built with passion"></div>
+      <div class="admin-field"><label class="admin-label">Footer Right Text</label><input class="admin-input" id="a-footer-right" placeholder="Helsinki, Finland · JAMK University"></div>
+      <div class="admin-section-title" style="margin-top:2.5rem;">Change Admin Password</div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Current Password</label><input type="password" class="admin-input" id="a-pw-current"></div>
+        <div class="admin-field"><label class="admin-label">New Password</label><input type="password" class="admin-input" id="a-pw-new"></div>
+      </div>
+      <button class="btn-add" onclick="changePassword()" style="margin-top:0.5rem;">Update Password</button>
+      <div class="admin-section-title" style="margin-top:2.5rem;">Data Management</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn-add" onclick="exportData()">⬇ Export Data (JSON)</button>
+        <label class="btn-add" style="cursor:pointer;">⬆ Import Data (JSON)<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
+        <button class="btn-delete" onclick="if(confirm('Reset ALL data to defaults?'))resetData()" style="padding:0.6rem 1.2rem;">⚠ Reset to Defaults</button>
+      </div>
+    </div>
+
+    <div class="save-bar">
+      <div class="save-hint" id="save-status">Changes are auto-saved when you click "Save All"</div>
+      <button class="btn-save-all" onclick="saveAll()">Save All Changes →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<div class="portfolio-view">
+
+<nav>
+  <div class="nav-logo" id="nav-logo">PK_</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+    <button class="admin-btn" onclick="openLogin()">⚙ Admin</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="position:relative;">
+  <div style="max-width:900px;">
+    <div class="hero-tag fade-up" id="hero-tag-el">Available for opportunities</div>
+    <h1>
+      <span class="hero-name fade-up" id="hero-first">Pushpa</span><br>
+      <span class="hero-role fade-up" id="hero-last">Koirala_</span>
+    </h1>
+    <p class="hero-desc fade-up" id="hero-desc-el">Automation & Electrical Engineering student at JAMK. Building the intersection of robotics, AI, and industrial systems.</p>
+    <div class="hero-ctas fade-up">
+      <a href="#contact" class="btn-primary">Get in touch →</a>
+      <a href="#experience" class="btn-outline">View work</a>
+    </div>
+    <div class="hero-stats fade-up" id="hero-stats-el"></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll to explore</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-up">
+    <div class="section-tag">01 / About</div>
+    <h2>Who I <span>am</span></h2>
+  </div>
+  <div class="about-grid">
+    <div style="position:relative;" class="fade-up">
+      <div class="about-corner"></div>
+      <div class="about-photo-frame" id="about-photo-frame">
+        <div class="photo-initials" id="about-initials">PK</div>
+      </div>
+      <div class="about-badge" id="about-badge-el">Helsinki, Finland</div>
+    </div>
+    <div class="fade-up">
+      <h3 style="font-size:1.4rem;margin-bottom:1.2rem;font-weight:700;" id="about-subtitle-el">Engineer. Builder. Problem-solver.</h3>
+      <p id="about-p1-el"></p>
+      <p id="about-p2-el"></p>
+      <div class="info-grid" id="about-info-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <div class="section-tag">02 / Skills</div>
+    <h2>What I <span>know</span></h2>
+  </div>
+  <div class="skills-grid" id="skills-grid-el"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <div class="section-tag">03 / Experience</div>
+    <h2>What I've <span>built</span></h2>
+  </div>
+  <div class="exp-timeline" id="exp-timeline-el"></div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-up">
+    <div class="section-tag">04 / Education</div>
+    <h2>How I <span>learn</span></h2>
+  </div>
+  <div class="edu-grid" id="edu-grid-el"></div>
+  <div class="section-tag fade-up" style="margin-bottom:1.5rem;">Academic highlights</div>
+  <div class="courses-grid fade-up" id="courses-grid-el"></div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="section-header fade-up">
+    <div class="section-tag">05 / Certifications</div>
+    <h2>What I've <span>earned</span></h2>
+  </div>
+  <div id="certs-container-el"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-up">
+    <div class="section-tag">06 / Contact</div>
+    <h2>Let's <span>connect</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="fade-up">
+      <h3 style="font-size:1.8rem;font-weight:700;margin-bottom:1.5rem;" id="contact-heading-el">Open to opportunities</h3>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:0.95rem;" id="contact-desc-el"></p>
+      <div id="contact-links-el"></div>
+    </div>
+    <div class="fade-up">
+      <div class="contact-form-wrap">
+        <div class="form-group"><label>Your name</label><input type="text" placeholder="Jane Smith"></div>
+        <div class="form-group"><label>Your email</label><input type="email" placeholder="jane@company.com"></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell me about the opportunity..."></textarea></div>
+        <a id="contact-mailto-btn" href="#" class="btn-primary" style="text-align:center;">Send message →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text" id="footer-left-el"></div>
+  <div class="footer-text" id="footer-right-el"></div>
+</footer>
+
+</div><!-- end portfolio-view -->
+
+<script>
+// ===================== DEFAULT DATA =====================
+const DEFAULT_DATA = {
+  password: "admin123",
+  hero: {
+    firstName:"Pushpa", lastName:"Koirala",
+    statusTag:"Available for opportunities",
+    desc:"Automation & Electrical Engineering student at JAMK. Building the intersection of robotics, AI, and industrial systems.",
+    stats:[
+      {num:"118",label:"Credits completed"},
+      {num:"3+",label:"Years experience"},
+      {num:"10+",label:"Certifications"},
+      {num:"5",label:"Physics grade (max)"}
+    ]
+  },
+  about:{
+    photo:"",
+    locationBadge:"Helsinki, Finland",
+    subtitle:"Engineer. Builder. Problem-solver.",
+    p1:"I'm an Automation & Electrical Engineering student at JAMK University of Applied Sciences with a strong foundation in electronics, AI, cybersecurity, and industrial robotics. Originally from Nepal, now building my future in Finland.",
+    p2:"My journey spans hardware repair, industrial welding & fabrication, electrical installation, and now advanced automation — including PLC programming, machine vision, and deep learning.",
+    info:[
+      {label:"Location",val:"Helsinki, Finland"},
+      {label:"Program",val:"Automation & Robotics"},
+      {label:"Email",val:"thepushpaco@outlook.com"},
+      {label:"Phone",val:"+358 408 795 424"}
+    ]
+  },
+  skills:[
+    {icon:"⚙️",title:"Automation & PLC",tags:["Siemens TIA Portal","Valmet DNA","HMI Programming","Profibus DP","NI LabVIEW","Control Systems"]},
+    {icon:"🤖",title:"AI & Machine Vision",tags:["Deep Learning","Machine Vision","Python (AI/ML)","MATLAB/Simulink","Cognex In-Sight","Cybersecurity"]},
+    {icon:"💻",title:"Programming",tags:["Python","C/C#","SQL","Linux","Git/GitLab","TCP Modbus"]},
+    {icon:"🔌",title:"Electrical Engineering",tags:["Circuit Design","AutoCAD","LTSpice","Power Systems","Functional Safety","Multimeter/Testing"]},
+    {icon:"🏭",title:"Industrial & Robotics",tags:["Industrial Robotics","MIG/TIG Welding","Plasma Cutting","3D Printing","Jig/Fixture Setup","Blueprints"]},
+    {icon:"🌐",title:"Other Tech",tags:["IoT Devices","Data Networks","5G Basics","CI/CD (Jenkins)","Automation Studio","Building Automation"]}
+  ],
+  experience:[
+    {period:"2024 — Present",role:"Automation & Electrical Engineering Student",company:"JAMK University of Applied Sciences — Jyväskylä, Finland",bullets:["Completed PC-to-PLC communication project using TCP Modbus","Siemens TIA Portal programming with program structures and parameters","Machine Vision & Deep Learning coursework with NI LabVIEW","MATLAB/Simulink modeling for control circuits","Finished 12-credit practical training; seeking professional placement"]},
+    {period:"May 2023 — Aug 2024",role:"Welder & Technician",company:"SupaNirman Engineering & Construction PVT LTD — Nepal",bullets:["Manufactured industrial liquid-filling machines from scratch","Developed prototypes and designed machinery parts","Set up 3D printer firmware; structural metal fabrication","Certified MIG/TIG Welder; plasma cutting, jig/fixture setup","Robotic welding maintenance and machine installation"]},
+    {period:"Nov 2022 — Apr 2023",role:"Hardware Technician",company:"A3Z Electronic Store — Nepal",bullets:["Component-level motherboard repairing and BIOS recovery","Electronics assembly, soldering, and thermal management","Software troubleshooting and data recovery"]},
+    {period:"Jan 2022 — Aug 2022",role:"Electrician Trainee",company:"Kharel Brother PVT. LTD — Chitwan, Nepal",bullets:["Installed and maintained wiring and lighting systems","Read and interpreted technical blueprints and schematics","Conducted electrical tests and quality checks"]}
+  ],
+  education:[
+    {year:"2024 — Present",degree:"Bachelor's in Automation and Robotics",school:"JAMK University of Applied Sciences, Finland",credits:"118 / 240 credits completed"},
+    {year:"Prior",degree:"Information Communication Technology",school:"Tribhuwan University, Nepal",credits:"Credits recognized at JAMK"}
+  ],
+  courses:[
+    {name:"Physics 1 — Force & Motion",grade:"5"},
+    {name:"Physics 2 — Energy",grade:"5"},
+    {name:"Phys 3 — Electromagnetism",grade:"5"},
+    {name:"Basics of Programming",grade:"5"},
+    {name:"Deep Learning",grade:"3"},
+    {name:"Basics of Automation",grade:"3"},
+    {name:"Digital Technology",grade:"3"},
+    {name:"Math 3 — Derivative & Integral",grade:"1"},
+    {name:"Measurement Technology",grade:"2"},
+    {name:"Basics of Control Systems",grade:"2"},
+    {name:"Functional Safety",grade:"1"},
+    {name:"Finnish 1",grade:"1"},
+    {name:"AI & Cybersecurity",grade:"P"},
+    {name:"Robotics (LAB UAS)",grade:"P"},
+    {name:"Cybersecurity Fundamentals",grade:"P"},
+    {name:"Practical Training",grade:"12cr"}
+  ],
+  certs:[
+    {icon:"🏗️",name:"FrEE: Introduction to Building Automation",issuer:"Metropolia / EU FrEE Project",date:"January 9, 2026",featured:true,sub:"Architecture of BAS · Sensors & Actuators · Field Controllers · Management Level"},
+    {icon:"⚡",name:"Electrical Safety Training SF6000",issuer:"Finnish Standard",date:"",featured:false,sub:""},
+    {icon:"🦺",name:"Occupational Safety Card",issuer:"Finnish Safety",date:"",featured:false,sub:""},
+    {icon:"🏥",name:"Emergency First Aid Training",issuer:"First Aid Certificate",date:"",featured:false,sub:""},
+    {icon:"🐍",name:"Python Programming",issuer:"Programming Certificate",date:"",featured:false,sub:""},
+    {icon:"🔐",name:"AI & Cybersecurity",issuer:"University of Turku",date:"",featured:false,sub:""},
+    {icon:"⛏️",name:"Mine Robotics",issuer:"Robotics Certificate",date:"",featured:false,sub:""},
+    {icon:"🌍",name:"Invent For The Planet",issuer:"Global Innovation",date:"",featured:false,sub:""},
+    {icon:"☁️",name:"Oracle Autonomous Database Cloud 2025",issuer:"Oracle Certified Professional",date:"",featured:false,sub:""}
+  ],
+  contact:{
+    heading:"Open to opportunities",
+    desc:"Currently seeking professional training and full-time roles in automation engineering, robotics, or industrial AI. Based in Helsinki, open to Finland and remote opportunities.",
+    email:"thepushpaco@outlook.com",
+    phone:"+358 408 795 424",
+    linkedin:"https://linkedin.com",
+    github:"https://github.com"
+  },
+  settings:{
+    siteTitle:"Pushpa Koirala — Portfolio",
+    footerLeft:"© 2026 Pushpa Koirala — Built with passion",
+    footerRight:"Helsinki, Finland · JAMK University"
+  }
+};
+
+// ===================== DATA STORE =====================
+let DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+function loadData(){
+  try{
+    const s = localStorage.getItem('pk_portfolio_data');
+    if(s){ DATA = JSON.parse(s); }
+  }catch(e){}
+}
+function saveData(){
+  localStorage.setItem('pk_portfolio_data',JSON.stringify(DATA));
+}
+loadData();
+
+// ===================== RENDER PORTFOLIO =====================
+function renderAll(){
+  renderHero();
+  renderAbout();
+  renderSkills();
+  renderExp();
+  renderEdu();
+  renderCourses();
+  renderCerts();
+  renderContact();
+  renderSettings();
+  document.title = DATA.settings.siteTitle;
+}
+
+function renderHero(){
+  const h = DATA.hero;
+  document.getElementById('hero-first').textContent = h.firstName;
+  document.getElementById('hero-last').textContent = h.lastName+'_';
+  document.getElementById('nav-logo').textContent = (h.firstName[0]||'P')+(h.lastName[0]||'K')+'_';
+  document.getElementById('hero-tag-el').textContent = h.statusTag;
+  document.getElementById('hero-desc-el').textContent = h.desc;
+  const statsEl = document.getElementById('hero-stats-el');
+  statsEl.innerHTML = h.stats.map(s=>`<div class="stat-item"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join('');
+  // initials in about
+  const fn = h.firstName[0]||''; const ln = h.lastName[0]||'';
+  document.getElementById('about-initials').textContent = fn+ln;
+}
+
+function renderAbout(){
+  const a = DATA.about;
+  document.getElementById('about-badge-el').textContent = a.locationBadge;
+  document.getElementById('about-subtitle-el').textContent = a.subtitle;
+  document.getElementById('about-p1-el').textContent = a.p1;
+  document.getElementById('about-p2-el').textContent = a.p2;
+  const frame = document.getElementById('about-photo-frame');
+  // remove old img
+  const oldImg = frame.querySelector('img.about-photo-img');
+  if(oldImg) oldImg.remove();
+  if(a.photo){
+    const img = document.createElement('img');
+    img.src = a.photo; img.className='about-photo-img';
+    img.style.cssText='width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:2;';
+    frame.appendChild(img);
+  }
+  document.getElementById('about-info-grid').innerHTML = a.info.map(i=>`<div class="info-item"><div class="info-label">${i.label}</div><div class="info-val">${i.val}</div></div>`).join('');
+}
+
+function renderSkills(){
+  document.getElementById('skills-grid-el').innerHTML = DATA.skills.map(s=>{
+    const tags = s.tags.map((t,i)=>`<span class="tag${i===0?' accent':''}">${t}</span>`).join('');
+    return `<div class="skill-card" data-tilt><div class="skill-icon">${s.icon}</div><div class="skill-title">${s.title}</div><div class="skill-tags">${tags}</div></div>`;
+  }).join('');
+  initTilt();
+}
+
+function renderExp(){
+  document.getElementById('exp-timeline-el').innerHTML = DATA.experience.map(e=>`
+    <div class="exp-item fade-up">
+      <div class="exp-period">${e.period}</div>
+      <div class="exp-role">${e.role}</div>
+      <div class="exp-company">${e.company}</div>
+      <ul class="exp-bullets">${e.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+    </div>`).join('');
+  initObserver();
+}
+
+function renderEdu(){
+  document.getElementById('edu-grid-el').innerHTML = DATA.education.map(e=>`
+    <div class="edu-card fade-up">
+      <div class="edu-year">${e.year}</div>
+      <div class="edu-degree">${e.degree}</div>
+      <div class="edu-school">${e.school}</div>
+      <div class="edu-credits">${e.credits}</div>
+    </div>`).join('');
+  initObserver();
+}
+
+function gradeClass(g){
+  if(g==='5')return'grade-5';
+  if(g==='4')return'grade-3';
+  if(g==='3')return'grade-3';
+  if(g==='2')return'grade-2';
+  if(g==='1')return'grade-1';
+  return'grade-p';
+}
+
+function renderCourses(){
+  document.getElementById('courses-grid-el').innerHTML = DATA.courses.map(c=>`
+    <div class="course-item">
+      <span class="course-name">${c.name}</span>
+      <span class="course-grade ${gradeClass(c.grade)}">${c.grade}</span>
+    </div>`).join('');
+}
+
+function renderCerts(){
+  const featured = DATA.certs.filter(c=>c.featured);
+  const regular = DATA.certs.filter(c=>!c.featured);
+  let html = '';
+  featured.forEach(c=>{
+    html+=`<div class="cert-featured-wrap fade-up">
+      <div style="font-size:2.5rem;">${c.icon}</div>
+      <div class="cert-featured-content">
+        <div class="cert-featured-title">${c.name}</div>
+        <div class="cert-featured-sub">${c.sub}</div>
+        <div class="cert-featured-date">${c.date?'Issued: '+c.date+' · ':''} ${c.issuer}</div>
+      </div>
+      <div class="cert-featured-label">FEATURED</div>
+    </div>`;
+  });
+  html+=`<div class="certs-grid fade-up">${regular.map(c=>`
+    <div class="cert-card">
+      <div class="cert-icon">${c.icon}</div>
+      <div class="cert-name">${c.name}</div>
+      <div class="cert-issuer">${c.issuer}</div>
+    </div>`).join('')}</div>`;
+  document.getElementById('certs-container-el').innerHTML = html;
+  initObserver();
+}
+
+function renderContact(){
+  const c = DATA.contact;
+  document.getElementById('contact-heading-el').textContent = c.heading;
+  document.getElementById('contact-desc-el').textContent = c.desc;
+  document.getElementById('contact-mailto-btn').href = 'mailto:'+c.email;
+  document.getElementById('contact-links-el').innerHTML = `
+    <a href="mailto:${c.email}" class="contact-link"><span>✉️</span><span>${c.email}</span><span class="contact-link-label">Email</span></a>
+    <a href="tel:${c.phone}" class="contact-link"><span>📱</span><span>${c.phone}</span><span class="contact-link-label">Phone</span></a>
+    ${c.linkedin?`<a href="${c.linkedin}" class="contact-link" target="_blank"><span>💼</span><span>LinkedIn Profile</span><span class="contact-link-label">LinkedIn</span></a>`:''}
+    ${c.github?`<a href="${c.github}" class="contact-link" target="_blank"><span>🐙</span><span>GitHub Profile</span><span class="contact-link-label">GitHub</span></a>`:''}
+  `;
+}
+
+function renderSettings(){
+  document.title = DATA.settings.siteTitle;
+  const fl = document.getElementById('footer-left-el');
+  const fr = document.getElementById('footer-right-el');
+  if(fl) fl.innerHTML = DATA.settings.footerLeft.replace('Pushpa Koirala','<span>Pushpa Koirala</span>');
+  if(fr) fr.innerHTML = DATA.settings.footerRight.replace('·','<span>·</span>');
+}
+
+// ===================== ADMIN PANEL =====================
+function openLogin(){
+  document.getElementById('login-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('login-pw').focus(),100);
+}
+function closeLogin(){
+  document.getElementById('login-modal').classList.remove('show');
+  document.getElementById('login-pw').value='';
+  document.getElementById('login-error').style.display='none';
+}
+function doLogin(){
+  const pw = document.getElementById('login-pw').value;
+  if(pw === DATA.password){
+    closeLogin();
+    openAdmin();
+  } else {
+    document.getElementById('login-error').style.display='block';
+    document.getElementById('login-pw').value='';
+    document.getElementById('login-pw').focus();
+  }
+}
+document.getElementById('login-pw').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+
+function openAdmin(){
+  populateAdminFields();
+  document.getElementById('admin-overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeAdmin(){
+  document.getElementById('admin-overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+function switchTab(name){
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>{
+    const tabs=['hero','about','skills','experience','education','courses','certs','contact','settings'];
+    t.classList.toggle('active', tabs[i]===name);
+  });
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+// ===================== POPULATE ADMIN =====================
+function populateAdminFields(){
+  const h = DATA.hero;
+  setVal('a-first-name',h.firstName);setVal('a-last-name',h.lastName);
+  setVal('a-status-tag',h.statusTag);setVal('a-hero-desc',h.desc);
+  h.stats.forEach((s,i)=>{ setVal(`a-stat${i+1}-num`,s.num); setVal(`a-stat${i+1}-label`,s.label); });
+
+  const a = DATA.about;
+  setVal('a-location-badge',a.locationBadge);setVal('a-about-subtitle',a.subtitle);
+  setVal('a-about-p1',a.p1);setVal('a-about-p2',a.p2);
+  if(a.photo){ document.getElementById('photo-preview').src=a.photo; document.getElementById('photo-preview').style.display='block'; }
+  a.info.forEach((inf,i)=>{ setVal(`a-info${i+1}-label`,inf.label); setVal(`a-info${i+1}-val`,inf.val); });
+
+  renderSkillsAdmin();
+  renderExpAdmin();
+  renderEduAdmin();
+  renderCoursesAdmin();
+  renderCertsAdmin();
+
+  const c = DATA.contact;
+  setVal('a-contact-heading',c.heading);setVal('a-contact-desc',c.desc);
+  setVal('a-email',c.email);setVal('a-phone',c.phone);
+  setVal('a-linkedin',c.linkedin);setVal('a-github',c.github);
+
+  const s = DATA.settings;
+  setVal('a-site-title',s.siteTitle);setVal('a-footer-left',s.footerLeft);setVal('a-footer-right',s.footerRight);
+}
+
+function setVal(id,val){ const el=document.getElementById(id); if(el) el.value=val||''; }
+function getVal(id){ const el=document.getElementById(id); return el?el.value:''; }
+
+// ===================== SKILLS ADMIN =====================
+function renderSkillsAdmin(){
+  document.getElementById('skills-admin-list').innerHTML = DATA.skills.map((s,i)=>`
+    <div class="skill-edit-item" id="skill-item-${i}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+        <span style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);">Skill Card ${i+1}</span>
+        <button class="btn-delete" onclick="deleteSkill(${i})">✕ Remove</button>
+      </div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Icon (emoji)</label><input class="admin-input" value="${s.icon}" onchange="DATA.skills[${i}].icon=this.value"></div>
+        <div class="admin-field"><label class="admin-label">Title</label><input class="admin-input" value="${s.title}" onchange="DATA.skills[${i}].title=this.value"></div>
+      </div>
+      <div class="admin-field">
+        <label class="admin-label">Tags (comma separated)</label>
+        <input class="skill-tags-input" value="${s.tags.join(', ')}" onchange="DATA.skills[${i}].tags=this.value.split(',').map(t=>t.trim()).filter(Boolean)">
+        <div class="admin-hint">First tag gets accent color. Separate with commas.</div>
+      </div>
+    </div>`).join('');
+}
+function addSkill(){
+  DATA.skills.push({icon:'🔧',title:'New Skill',tags:['Tag 1','Tag 2']});
+  renderSkillsAdmin();
+}
+function deleteSkill(i){ DATA.skills.splice(i,1); renderSkillsAdmin(); }
+
+// ===================== EXPERIENCE ADMIN =====================
+function renderExpAdmin(){
+  document.getElementById('exp-admin-list').innerHTML = DATA.experience.map((e,i)=>`
+    <div class="skill-edit-item" id="exp-item-${i}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+        <span style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);">${e.role||'Experience '+(i+1)}</span>
+        <button class="btn-delete" onclick="deleteExp(${i})">✕ Remove</button>
+      </div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Period</label><input class="admin-input" value="${e.period}" onchange="DATA.experience[${i}].period=this.value"></div>
+        <div class="admin-field"><label class="admin-label">Role / Title</label><input class="admin-input" value="${e.role}" onchange="DATA.experience[${i}].role=this.value"></div>
+      </div>
+      <div class="admin-field"><label class="admin-label">Company & Location</label><input class="admin-input" value="${e.company}" onchange="DATA.experience[${i}].company=this.value"></div>
+      <div class="admin-field">
+        <label class="admin-label">Bullet Points (one per line)</label>
+        <textarea class="admin-textarea" onchange="DATA.experience[${i}].bullets=this.value.split('\\n').filter(Boolean)">${e.bullets.join('\n')}</textarea>
+      </div>
+    </div>`).join('');
+}
+function addExp(){ DATA.experience.push({period:'',role:'New Role',company:'',bullets:['Responsibility 1']}); renderExpAdmin(); }
+function deleteExp(i){ DATA.experience.splice(i,1); renderExpAdmin(); }
+
+// ===================== EDUCATION ADMIN =====================
+function renderEduAdmin(){
+  document.getElementById('edu-admin-list').innerHTML = DATA.education.map((e,i)=>`
+    <div class="skill-edit-item">
+      <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+        <span style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);">${e.degree||'Education '+(i+1)}</span>
+        <button class="btn-delete" onclick="deleteEdu(${i})">✕ Remove</button>
+      </div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Year / Period</label><input class="admin-input" value="${e.year}" onchange="DATA.education[${i}].year=this.value"></div>
+        <div class="admin-field"><label class="admin-label">Credits</label><input class="admin-input" value="${e.credits}" onchange="DATA.education[${i}].credits=this.value"></div>
+        <div class="admin-field"><label class="admin-label">Degree</label><input class="admin-input" value="${e.degree}" onchange="DATA.education[${i}].degree=this.value"></div>
+        <div class="admin-field"><label class="admin-label">School</label><input class="admin-input" value="${e.school}" onchange="DATA.education[${i}].school=this.value"></div>
+      </div>
+    </div>`).join('');
+}
+function addEdu(){ DATA.education.push({year:'',degree:'New Degree',school:'',credits:''}); renderEduAdmin(); }
+function deleteEdu(i){ DATA.education.splice(i,1); renderEduAdmin(); }
+
+// ===================== COURSES ADMIN =====================
+function renderCoursesAdmin(){
+  document.getElementById('courses-admin-list').innerHTML = DATA.courses.map((c,i)=>`
+    <div style="display:flex;gap:0.8rem;margin-bottom:0.8rem;align-items:center;">
+      <input class="admin-input" style="flex:1;" value="${c.name}" placeholder="Course name" onchange="DATA.courses[${i}].name=this.value">
+      <select class="admin-input" style="width:80px;" onchange="DATA.courses[${i}].grade=this.value">
+        ${['5','4','3','2','1','P'].map(g=>`<option${c.grade===g?' selected':''}>${g}</option>`).join('')}
+      </select>
+      <button class="btn-delete" onclick="deleteCourse(${i})" style="white-space:nowrap;">✕</button>
+    </div>`).join('');
+}
+function addCourse(){ DATA.courses.push({name:'New Course',grade:'P'}); renderCoursesAdmin(); }
+function deleteCourse(i){ DATA.courses.splice(i,1); renderCoursesAdmin(); }
+
+// ===================== CERTS ADMIN =====================
+function renderCertsAdmin(){
+  document.getElementById('certs-admin-list').innerHTML = DATA.certs.map((c,i)=>`
+    <div class="skill-edit-item">
+      <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+        <span style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);">${c.name||'Certificate '+(i+1)}</span>
+        <div style="display:flex;gap:0.5rem;">
+          <label style="display:flex;align-items:center;gap:0.4rem;font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);cursor:pointer;">
+            <input type="checkbox" ${c.featured?'checked':''} onchange="DATA.certs[${i}].featured=this.checked"> Featured
+          </label>
+          <button class="btn-delete" onclick="deleteCert(${i})">✕ Remove</button>
+        </div>
+      </div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Icon (emoji)</label><input class="admin-input" value="${c.icon}" onchange="DATA.certs[${i}].icon=this.value"></div>
+        <div class="admin-field"><label class="admin-label">Issuer</label><input class="admin-input" value="${c.issuer}" onchange="DATA.certs[${i}].issuer=this.value"></div>
+      </div>
+      <div class="admin-field"><label class="admin-label">Certificate Name</label><input class="admin-input" value="${c.name}" onchange="DATA.certs[${i}].name=this.value"></div>
+      <div class="admin-grid-2">
+        <div class="admin-field"><label class="admin-label">Date (optional)</label><input class="admin-input" value="${c.date||''}" onchange="DATA.certs[${i}].date=this.value"></div>
+        <div class="admin-field"><label class="admin-label">Subtitle (for featured)</label><input class="admin-input" value="${c.sub||''}" onchange="DATA.certs[${i}].sub=this.value"></div>
+      </div>
+    </div>`).join('');
+}
+function addCert(){ DATA.certs.push({icon:'🏅',name:'New Certificate',issuer:'',date:'',featured:false,sub:''}); renderCertsAdmin(); }
+function deleteCert(i){ DATA.certs.splice(i,1); renderCertsAdmin(); }
+
+// ===================== PHOTO UPLOAD =====================
+function handlePhotoUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    DATA.about.photo = ev.target.result;
+    document.getElementById('photo-preview').src = ev.target.result;
+    document.getElementById('photo-preview').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===================== SAVE ALL =====================
+function saveAll(){
+  // Hero
+  DATA.hero.firstName = getVal('a-first-name');
+  DATA.hero.lastName = getVal('a-last-name');
+  DATA.hero.statusTag = getVal('a-status-tag');
+  DATA.hero.desc = getVal('a-hero-desc');
+  for(let i=1;i<=4;i++){
+    DATA.hero.stats[i-1] = {num:getVal(`a-stat${i}-num`), label:getVal(`a-stat${i}-label`)};
+  }
+  // About
+  DATA.about.locationBadge = getVal('a-location-badge');
+  DATA.about.subtitle = getVal('a-about-subtitle');
+  DATA.about.p1 = getVal('a-about-p1');
+  DATA.about.p2 = getVal('a-about-p2');
+  for(let i=1;i<=4;i++){
+    DATA.about.info[i-1] = {label:getVal(`a-info${i}-label`), val:getVal(`a-info${i}-val`)};
+  }
+  // Contact
+  DATA.contact.heading = getVal('a-contact-heading');
+  DATA.contact.desc = getVal('a-contact-desc');
+  DATA.contact.email = getVal('a-email');
+  DATA.contact.phone = getVal('a-phone');
+  DATA.contact.linkedin = getVal('a-linkedin');
+  DATA.contact.github = getVal('a-github');
+  // Settings
+  DATA.settings.siteTitle = getVal('a-site-title');
+  DATA.settings.footerLeft = getVal('a-footer-left');
+  DATA.settings.footerRight = getVal('a-footer-right');
+
+  saveData();
+  renderAll();
+  showToast('✓ All changes saved!');
+  document.getElementById('save-status').innerHTML = '<span class="save-success">✓ Saved at '+new Date().toLocaleTimeString()+'</span>';
+}
+
+// ===================== PASSWORD CHANGE =====================
+function changePassword(){
+  const cur = getVal('a-pw-current');
+  const nw = getVal('a-pw-new');
+  if(!cur || !nw){ showToast('Fill both password fields.'); return; }
+  if(cur !== DATA.password){ showToast('Current password incorrect.'); return; }
+  if(nw.length < 6){ showToast('New password too short (min 6 chars).'); return; }
+  DATA.password = nw;
+  saveData();
+  document.getElementById('a-pw-current').value='';
+  document.getElementById('a-pw-new').value='';
+  showToast('✓ Password updated!');
+}
+
+// ===================== EXPORT / IMPORT =====================
+function exportData(){
+  const blob = new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'portfolio_data.json';
+  a.click();
+  showToast('✓ Data exported!');
+}
+function importData(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try{
+      const imported = JSON.parse(ev.target.result);
+      DATA = imported;
+      saveData();
+      populateAdminFields();
+      renderAll();
+      showToast('✓ Data imported!');
+    }catch(err){
+      showToast('Error: Invalid JSON file.');
+    }
+  };
+  reader.readAsText(file);
+}
+function resetData(){
+  DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  saveData();
+  populateAdminFields();
+  renderAll();
+  showToast('✓ Reset to defaults.');
+}
+
+// ===================== TOAST =====================
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ===================== CANVAS BG =====================
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize',resize);
+const particles=[];
+for(let i=0;i<80;i++) particles.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,z:Math.random()*400+50,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,vz:(Math.random()-.5)*.5,size:Math.random()*2+.5,sx:0,sy:0,alpha:0});
+let mouseX=window.innerWidth/2,mouseY=window.innerHeight/2;
+document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+function drawBG(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx+(mouseX-canvas.width/2)*.00005; p.y+=p.vy+(mouseY-canvas.height/2)*.00005; p.z+=p.vz;
+    if(p.x<0)p.x=canvas.width; if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height; if(p.y>canvas.height)p.y=0;
+    if(p.z<50)p.z=450; if(p.z>450)p.z=50;
+    const scale=300/p.z;
+    p.sx=(p.x-canvas.width/2)*scale+canvas.width/2;
+    p.sy=(p.y-canvas.height/2)*scale+canvas.height/2;
+    p.alpha=(1-p.z/500)*.8;
+    ctx.beginPath(); ctx.arc(p.sx,p.sy,Math.max(.3,p.size*scale),0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,229,160,${p.alpha})`; ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++){
+    const a=particles[i],b=particles[j],dx=a.sx-b.sx,dy=a.sy-b.sy,dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<100){ ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.strokeStyle=`rgba(0,229,160,${(1-dist/100)*.12})`;ctx.lineWidth=.5;ctx.stroke(); }
+  }
+  requestAnimationFrame(drawBG);
+}
+drawBG();
+
+// ===================== CURSOR =====================
+const cursorEl=document.getElementById('cursor'),ringEl=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursorEl.style.left=mx+'px';cursorEl.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ringEl.style.left=rx+'px';ringEl.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.skill-card,.cert-card,.exp-item,.admin-input,.admin-textarea')){cursorEl.style.transform='translate(-50%,-50%) scale(2)';ringEl.style.transform='translate(-50%,-50%) scale(1.5)';ringEl.style.opacity='1';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.skill-card,.cert-card,.exp-item,.admin-input,.admin-textarea')){cursorEl.style.transform='translate(-50%,-50%) scale(1)';ringEl.style.transform='translate(-50%,-50%) scale(1)';ringEl.style.opacity='.5';}});
+
+// ===================== SCROLL OBSERVER =====================
+function initObserver(){
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+}
+
+// ===================== TILT =====================
+function initTilt(){
+  document.querySelectorAll('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      card.style.transform=`perspective(600px) rotateY(${((e.clientX-cx)/(r.width/2))*8}deg) rotateX(${-((e.clientY-cy)/(r.height/2))*8}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave',()=>card.style.transform='');
+  });
+}
+
+// ===================== INIT =====================
+renderAll();
+setTimeout(()=>{document.querySelectorAll('#hero .fade-up').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),i*150));},100);
+initObserver();
+initTilt();
+</script>
+</body>
+</html>
